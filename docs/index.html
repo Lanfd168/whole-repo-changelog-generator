@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Whole-Repo Changelog Generator — Demo</title>
+<style>
+  body { font-family: system-ui, -apple-system, sans-serif; margin: 0; background: #0f1115; color: #e8eaf0; }
+  main { max-width: 820px; margin: 0 auto; padding: 48px 20px 80px; }
+  h1 { font-size: 2rem; line-height: 1.2; margin-bottom: 8px; }
+  .sub { color: #a7adbb; font-size: 1.05rem; line-height: 1.6; }
+  .card { background: #171a21; border: 1px solid #262b36; border-radius: 14px; padding: 20px 24px; margin-top: 28px; }
+  code, pre { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
+  pre { background: #0b0d11; border: 1px solid #262b36; border-radius: 10px; padding: 16px; overflow-x: auto; font-size: .9rem; line-height: 1.55; }
+  h2 { font-size: 1.15rem; margin-top: 0; }
+  .tag { display: inline-block; background: #1f2a1f; color: #9fd89f; border-radius: 999px; padding: 2px 10px; font-size: .8rem; margin-right: 6px; }
+  a { color: #8ab8ff; }
+  li { line-height: 1.65; }
+</style>
+</head>
+<body>
+<main>
+  <span class="tag">No login</span><span class="tag">No API key needed for this demo</span>
+  <h1>Whole-Repo Changelog Generator</h1>
+  <p class="sub">Paste a public repo, get grouped release-note drafts generated from the
+  <strong>full codebase in one long-context call</strong> — no chunking, no RAG.
+  Built with SubQ Savant for Contextmaxxing; shown here as a Shipmas Open build.</p>
+
+  <div class="card">
+    <h2>How it works</h2>
+    <pre>python3 changelog_generator.py --repo /path/to/public-repo --dry-run   # count first, free
+export SUBQ_API_KEY="your-key-here"
+python3 changelog_generator.py --ping                                   # verify key
+python3 changelog_generator.py --repo /path/to/public-repo \
+        --out CHANGELOG-draft.md                                        # generate</pre>
+    <ul>
+      <li>Whole repo packed into one prompt with per-file boundaries.</li>
+      <li>Dry-run shows file/character counts before you spend anything (~$0.11 per 1M-token repo at list price).</li>
+      <li>Credential-looking files (.env, *.pem, *secret*, …) are excluded automatically.</li>
+      <li>Key is read only from an environment variable — never printed or stored.</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h2>Example output (pre-generated sample)</h2>
+    <pre># Changelog draft
+
+## Core generator
+- Collects text files from a local checkout, skipping build output
+  and credential-looking files.
+- Bundles the whole repo into one prompt and sends it in a single
+  long-context call — no chunking, no RAG.
+- User-visible change: one command turns a repo into grouped
+  release-note drafts; --dry-run shows counts before any spend.
+
+## Safety
+- API key read only from SUBQ_API_KEY; never printed or stored.
+- To confirm: behaviour on repos larger than the character cap.</pre>
+    <p class="sub">Full sample: <code>examples/sample-output.md</code> in the repository.
+    Source code and README are in the linked public repo.</p>
+  </div>
+</main>
+</body>
+</html>
