@@ -1,0 +1,25 @@
+# Secrets — never commit keys or credentials
+.env
+.env.*
+*.pem
+*.key
+*.p12
+*.pfx
+*credential*
+*secret*
+id_rsa*
+
+# Tool outputs (may contain full repo text)
+prompt-bundle.txt
+CHANGELOG-draft.md
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# Editors / OS
+.idea/
+.vscode/
+.DS_Store
